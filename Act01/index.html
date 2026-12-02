@@ -100,15 +100,10 @@
     .hub-card p { margin: 0 0 1.25rem; font-size: .95rem; line-height: 1.8; opacity: .75; }
 
     .hub-card-foot {
-      display: flex; align-items: center; justify-content: space-between; gap: 1rem;
+      display: flex; justify-content: flex-end;
       margin-top: auto; padding-top: 1rem;
       border-top: 1px dashed color-mix(in srgb, var(--p-text) 18%, transparent);
     }
-    .hub-scan {
-      display: inline-flex; align-items: center; gap: .5rem;
-      font-family: 'DM Sans', sans-serif; font-size: .85rem; font-weight: 500; opacity: .65;
-    }
-    .hub-scan i { font-size: 1.1rem; color: var(--p-accent, #8b9cff); }
     .hub-qr {
       width: 84px; height: 84px; padding: .4rem; flex-shrink: 0;
       background: #fff; border-radius: .75rem;
@@ -258,7 +253,6 @@
             <h3>Bento Gallery</h3>
             <p>A collection of photos arranged in a simple bento-style grid.</p>
             <div class="hub-card-foot">
-              <span class="hub-scan"><i class="bi bi-qr-code-scan"></i>Scan to open</span>
               <img class="hub-qr" src="https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=https://kimyows.github.io/web-dev/Act01/bento.html" width="84" height="84" alt="QR code for Bento Gallery" loading="lazy">
             </div>
           </div>
@@ -276,7 +270,6 @@
             <h3>Studio Ghibli Films</h3>
             <p>A list of twenty-five Studio Ghibli films with posters, directors, descriptions, and genres.</p>
             <div class="hub-card-foot">
-              <span class="hub-scan"><i class="bi bi-qr-code-scan"></i>Scan to open</span>
               <img class="hub-qr" src="https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=https://kimyows.github.io/web-dev/Act02/index.html" width="84" height="84" alt="QR code for Studio Ghibli Films" loading="lazy">
             </div>
           </div>
@@ -294,7 +287,6 @@
             <h3>VALODEX</h3>
             <p>A searchable Valorant catalog of agents, abilities, maps, weapons, skins, and ranks, powered by the public VALORANT API.</p>
             <div class="hub-card-foot">
-              <span class="hub-scan"><i class="bi bi-qr-code-scan"></i>Scan to open</span>
               <img class="hub-qr" src="https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=https://kimyows.github.io/web-dev/Act03/index.html" width="84" height="84" alt="QR code for VALODEX" loading="lazy">
             </div>
           </div>
