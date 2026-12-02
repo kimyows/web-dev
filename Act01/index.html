@@ -38,7 +38,7 @@
     }
     .hub-card {
       position: relative;
-      display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.25rem; align-items: center; align-content: start;
+      display: flex; flex-direction: column; gap: 1.25rem;
       padding: 1rem; border-radius: 1.25rem;
       background: color-mix(in srgb, var(--p-text) 6%, transparent);
       border: 1px solid color-mix(in srgb, var(--p-text) 14%, transparent);
@@ -51,17 +51,14 @@
       box-shadow: 0 18px 34px -10px rgba(0, 0, 0, .5);
     }
     .hub-thumb {
-      position: relative; overflow: hidden; border-radius: 1rem;
+      position: relative; overflow: hidden; border-radius: 1rem; aspect-ratio: 16 / 10;
       border: 1px solid color-mix(in srgb, var(--p-text) 14%, transparent);
       background: color-mix(in srgb, var(--p-text) 8%, transparent);
     }
     .hub-preview {
-      position: absolute; top: 0; left: 0;
+      position: absolute; top: 0; left: 0; width: 1280px; height: 800px;
       border: 0; transform-origin: 0 0; pointer-events: none;
     }
-    /* Uniform project image size: every thumbnail uses the same 16:10 frame, top-left aligned, extra content clipped */
-    .hub-thumb { aspect-ratio: 16 / 10; height: auto !important; }
-    .hub-preview { min-height: 800px; }
     .hub-thumb-link { position: absolute; inset: 0; z-index: 3; border-radius: 1.25rem; }
     .hub-thumb-link:focus-visible { outline: 2px solid var(--p-accent, #8b9cff); outline-offset: -2px; }
 
@@ -87,35 +84,36 @@
 
     .hub-activity {
       display: inline-flex; align-items: center; gap: .6rem;
-      margin: 0;
+      align-self: flex-start; padding: .25rem .7rem; border-radius: 999px;
       font-family: 'Space Mono', monospace; font-size: .7rem; font-weight: 700;
-      letter-spacing: .16em; text-transform: uppercase;
+      letter-spacing: .12em; text-transform: uppercase;
       color: var(--p-accent, #8b9cff);
+      background: color-mix(in srgb, var(--p-accent, #8b9cff) 14%, transparent);
     }
 
-    .hub-card-soon:hover {
-      transform: none;
-      border-color: color-mix(in srgb, var(--p-text) 14%, transparent);
-      box-shadow: 0 10px 24px -8px rgba(0, 0, 0, .35);
-    }
-    .hub-thumb-soon {
-      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .6rem;
-      min-height: 10rem;
-      color: var(--p-text, #fff);
-    }
-    .hub-thumb-soon i { font-size: 2rem; line-height: 1; color: var(--p-accent, #8b9cff); opacity: .85; }
-    .hub-thumb-soon span {
-      font-family: 'DM Sans', sans-serif; font-weight: 700; font-size: .8rem;
-      letter-spacing: .12em; text-transform: uppercase; opacity: .75;
-    }
-
-    .hub-card-body { padding: 0 .5rem; }
+    .hub-card-body { display: flex; flex-direction: column; flex: 1; padding: 0 .5rem .25rem; }
     .hub-card h3 {
       margin: .45rem 0 .5rem;
       font-family: 'Fraunces', serif; font-weight: 500; font-size: 1.5rem; line-height: 1.2;
       color: var(--p-text, #fff);
     }
     .hub-card p { margin: 0 0 1.25rem; font-size: .95rem; line-height: 1.8; opacity: .75; }
+
+    .hub-card-foot {
+      display: flex; align-items: center; justify-content: space-between; gap: 1rem;
+      margin-top: auto; padding-top: 1rem;
+      border-top: 1px dashed color-mix(in srgb, var(--p-text) 18%, transparent);
+    }
+    .hub-scan {
+      display: inline-flex; align-items: center; gap: .5rem;
+      font-family: 'DM Sans', sans-serif; font-size: .85rem; font-weight: 500; opacity: .65;
+    }
+    .hub-scan i { font-size: 1.1rem; color: var(--p-accent, #8b9cff); }
+    .hub-qr {
+      width: 84px; height: 84px; padding: .4rem; flex-shrink: 0;
+      background: #fff; border-radius: .75rem;
+      box-shadow: 0 4px 12px -4px rgba(0, 0, 0, .4);
+    }
 
     .p-folder-wrap { display: flex; justify-content: flex-end; margin: 2rem 0 0; z-index: 10; }
     .p-folder {
@@ -259,6 +257,10 @@
             <span class="hub-activity">Activity 01</span>
             <h3>Bento Gallery</h3>
             <p>A collection of photos arranged in a simple bento-style grid.</p>
+            <div class="hub-card-foot">
+              <span class="hub-scan"><i class="bi bi-qr-code-scan"></i>Scan to open</span>
+              <img class="hub-qr" src="https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=https://kimyows.github.io/web-dev/Act01/bento.html" width="84" height="84" alt="QR code for Bento Gallery" loading="lazy">
+            </div>
           </div>
           <a class="hub-thumb-link" href="bento.html" target="_blank" rel="noopener noreferrer" aria-label="View Bento Box project"></a>
         </article>
@@ -266,13 +268,17 @@
         <!-- ── Activity 02: Studio Ghibli Films ── -->
         <article class="hub-card">
           <div class="hub-thumb">
-            <iframe class="hub-preview" src="https://kimyows.github.io/web-dev/Act02/index.html" data-h="900" title="Studio Ghibli Films live preview" loading="eager" tabindex="-1" scrolling="no"></iframe>
+            <iframe class="hub-preview" src="https://kimyows.github.io/web-dev/Act02/index.html" title="Studio Ghibli Films live preview" loading="eager" tabindex="-1" scrolling="no"></iframe>
             <span class="hub-view" aria-hidden="true"><i class="bi bi-eye"></i><span>View Project</span></span>
           </div>
           <div class="hub-card-body">
             <span class="hub-activity">Activity 02</span>
             <h3>Studio Ghibli Films</h3>
             <p>A list of twenty-five Studio Ghibli films with posters, directors, descriptions, and genres.</p>
+            <div class="hub-card-foot">
+              <span class="hub-scan"><i class="bi bi-qr-code-scan"></i>Scan to open</span>
+              <img class="hub-qr" src="https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=https://kimyows.github.io/web-dev/Act02/index.html" width="84" height="84" alt="QR code for Studio Ghibli Films" loading="lazy">
+            </div>
           </div>
           <a class="hub-thumb-link" href="https://kimyows.github.io/web-dev/Act02/index.html" target="_blank" rel="noopener noreferrer" aria-label="View Studio Ghibli Films project"></a>
         </article>
@@ -280,13 +286,17 @@
         <!-- ── Activity 03: VALODEX ── -->
         <article class="hub-card">
           <div class="hub-thumb">
-            <iframe class="hub-preview" src="https://kimyows.github.io/web-dev/Act03/index.html" data-h="900" title="VALODEX live preview" loading="eager" tabindex="-1" scrolling="no"></iframe>
+            <iframe class="hub-preview" src="https://kimyows.github.io/web-dev/Act03/index.html" title="VALODEX live preview" loading="eager" tabindex="-1" scrolling="no"></iframe>
             <span class="hub-view" aria-hidden="true"><i class="bi bi-eye"></i><span>View Project</span></span>
           </div>
           <div class="hub-card-body">
             <span class="hub-activity">Activity 03</span>
             <h3>VALODEX</h3>
             <p>A searchable Valorant catalog of agents, abilities, maps, weapons, skins, and ranks, powered by the public VALORANT API.</p>
+            <div class="hub-card-foot">
+              <span class="hub-scan"><i class="bi bi-qr-code-scan"></i>Scan to open</span>
+              <img class="hub-qr" src="https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=https://kimyows.github.io/web-dev/Act03/index.html" width="84" height="84" alt="QR code for VALODEX" loading="lazy">
+            </div>
           </div>
           <a class="hub-thumb-link" href="https://kimyows.github.io/web-dev/Act03/index.html" target="_blank" rel="noopener noreferrer" aria-label="View VALODEX project"></a>
         </article>
@@ -328,18 +338,9 @@
 
   <script>
     (function () {
-      var W = 1280, DEFAULT_H = 1100;       
       var frames = document.querySelectorAll('.hub-preview');
 
-      function fit(f) {
-        var box = f.parentElement, h = +f.dataset.h || DEFAULT_H;
-        var s = box.clientWidth / W;
-        f.style.width = W + 'px';
-        f.style.height = h + 'px';
-        f.style.transform = 'scale(' + s + ')';
-        box.style.height = Math.round(h * s) + 'px';
-        document.querySelectorAll('.hub-thumb-soon').forEach(function (t) { t.style.height = box.style.height; });
-      }
+      function fit(f) { f.style.transform = 'scale(' + f.parentElement.clientWidth / 1280 + ')'; }
       function syncTheme(f) {
         try {
           var t = document.documentElement.getAttribute('data-theme');
@@ -350,13 +351,7 @@
 
       frames.forEach(function (f) {
         fit(f);
-        f.addEventListener('load', function () {
-          try { 
-            var b = f.contentDocument.querySelector('.bento');
-            if (b) f.dataset.h = Math.ceil(b.getBoundingClientRect().bottom + f.contentWindow.scrollY + 24);
-          } catch (e) {}
-          fit(f); syncTheme(f);
-        });
+        f.addEventListener('load', function () { fit(f); syncTheme(f); });
       });
       window.addEventListener('resize', function () { frames.forEach(fit); });
       new MutationObserver(function () { frames.forEach(syncTheme); })
